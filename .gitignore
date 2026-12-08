@@ -16,8 +16,8 @@ Thumbs.db
 .env
 .env.*
 
-# Drafts may contain personal documents — commit only what you intend to share
-# drafts/
-
 # Memory (auto-generated, user-specific)
 .claude/projects/
+
+# Generated skill archive
+humanize.zip

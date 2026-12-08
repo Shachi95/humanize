@@ -1,65 +1,76 @@
-# WritingWithAI — Humanize Skill
+# Humanize
 
-A Claude Code skill that reviews and rewrites your documents so they don't get flagged as AI-generated. Built from Wikipedia's comprehensive [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) reference.
+A Claude Code skill that reviews and rewrites documents so they read as human-written and pass AI-detection tools. Based on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing).
 
 ## Installation
 
-### Prerequisites
+You need [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated.
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated.
-
-### Option A: Clone the whole project
+### Option A: Clone this project
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/WritingWithAI.git
-cd WritingWithAI
+git clone https://github.com/Shachi95/humanize.git
+cd humanize
 claude
 ```
 
-The skill is ready to use — Claude Code picks it up automatically from `.claude/skills/`.
+Claude Code picks up the skill automatically from `.claude/skills/`.
 
-### Option B: Copy the skill into an existing project
+### Option B: Add to an existing project
 
 If you already have a project and just want the `/humanize` command:
 
 ```bash
-# From inside your project root
+# From your project root
 mkdir -p .claude/skills/humanize/references
 
-# Copy the two skill files
-curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/WritingWithAI/main/.claude/skills/humanize/SKILL.md \
+curl -sL https://raw.githubusercontent.com/Shachi95/humanize/main/.claude/skills/humanize/SKILL.md \
   -o .claude/skills/humanize/SKILL.md
 
-curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/WritingWithAI/main/.claude/skills/humanize/references/word-lists.md \
+curl -sL https://raw.githubusercontent.com/Shachi95/humanize/main/.claude/skills/humanize/references/word-lists.md \
   -o .claude/skills/humanize/references/word-lists.md
 ```
 
-Optionally copy `CLAUDE.md` to your project root if you want the standing rule (Claude avoids AI patterns in all writing, not just when you call `/humanize`):
+Optionally copy `CLAUDE.md` to get the standing rule (Claude avoids AI patterns in all writing, not just when you call `/humanize`):
 
 ```bash
-curl -sL https://raw.githubusercontent.com/YOUR_USERNAME/WritingWithAI/main/CLAUDE.md \
+curl -sL https://raw.githubusercontent.com/Shachi95/humanize/main/CLAUDE.md \
   -o CLAUDE.md
 ```
 
-### Verify it works
+### Verify
 
-Open Claude Code in the project directory and type `/`. You should see `humanize` in the autocomplete list. If not, make sure the files are in `.claude/skills/humanize/` relative to the directory you opened Claude Code in.
+Open Claude Code in the project directory and type `/`. You should see `humanize` in the list.
 
-## Quick Start
+## Where it runs
 
-1. Open this project in Claude Code.
-2. Paste your text or give a file path, then run one of:
+The skill works anywhere Claude Code runs:
+
+| Interface | How to open |
+|---|---|
+| **Desktop app** (Mac / Windows) | Open the app, select this project folder, type `/humanize` |
+| **VS Code / JetBrains** | Open the project, then open the Claude Code panel |
+| **Terminal** | `cd humanize && claude` |
+| **Web** | [claude.ai/code](https://claude.ai/code) — open the project from your browser |
+
+Same commands, same results in all of them.
+
+## Quick start
+
+Open this project in Claude Code and run one of:
 
 ```
-/humanize check       — Get a scorecard: human-likeness rating, flag counts, top fixes
-/humanize review      — See your text annotated with inline flags (no rewriting)
-/humanize rewrite     — Get a rewritten version that sounds human + change summary
-/humanize update      — Pull the latest patterns from Wikipedia and refresh the word lists
+/humanize check       — Scorecard: human-likeness rating, flag counts, top fixes
+/humanize review      — Annotated flags inline (no rewriting)
+/humanize rewrite     — Rewritten version + change summary
+/humanize update      — Refresh word lists from Wikipedia
 ```
 
-## What It Catches
+You can also just paste text and ask Claude to clean it up. The standing rule in `CLAUDE.md` means Claude avoids AI patterns in this project even without the slash command.
 
-The skill checks for 16 categories of AI writing patterns:
+## What it catches
+
+16 categories of AI writing patterns:
 
 | # | Category | Example |
 |---|---|---|
@@ -72,31 +83,25 @@ The skill checks for 16 categories of AI writing patterns:
 | 7 | Superficial analysis | "fostering," "enhancing," "valuable insights" |
 | 8 | Transition overuse | "Additionally," "Furthermore," "Moreover" |
 | 9 | Formatting tells | Excessive em dashes, boldface, title-case headings |
-| 10 | Rule of three | AI defaults to listing things in threes |
-| 11 | Sentence uniformity | AI clusters sentence length between 8–20 words |
-| 12 | Participle phrases | "Leveraging advanced techniques, the team…" |
+| 10 | Rule of three | AI defaults to groups of three |
+| 11 | Sentence uniformity | Sentences clustered between 8-20 words |
+| 12 | Participle phrases | "Leveraging advanced techniques, the team..." |
 | 13 | Document-specific | Resume, cover letter, and email patterns |
 | 14 | Vague connection | "associated with," "in connection with" |
 | 15 | Outline conclusions | "Despite these challenges," "Future Outlook" |
 | 16 | Citation/URL red flags | Tracking params, placeholder URLs, broken links |
 
-## Document Types
+## Document types
 
-The skill has specific guidance for:
+The skill auto-detects document type and applies specific checks:
 
-- **Resumes** — Flags "responsible for," ornate headings, present-participle bullets, and templated "Awards and Recognition" sections.
-- **Cover letters** — Flags "I am writing to express my interest in" openers and stiff closings. Encourages contractions and a conversational tone.
-- **Professional emails** — Flags "I hope this email finds you well" and "Please don't hesitate to reach out." Gets to the point.
+- **Resumes** — Flags "responsible for," ornate headings, present-participle bullets, templated "Awards and Recognition" sections
+- **Cover letters** — Flags "I am writing to express my interest in" openers and stiff closings
+- **Professional emails** — Flags "I hope this email finds you well" and "Please don't hesitate to reach out"
 
-The skill auto-detects document type from the text structure.
+## How it works
 
-## Keeping It Current
-
-AI writing patterns change as models evolve. Run `/humanize update` periodically — it fetches the latest version of the Wikipedia source page and updates the word lists with any new patterns, removes deprecated ones, and reports what changed.
-
-## How It Works
-
-The skill doesn't just flag problems — it gives concrete replacements:
+It doesn't just flag problems — it gives concrete replacements:
 
 | AI pattern | Human alternative |
 |---|---|
@@ -108,27 +113,34 @@ The skill doesn't just flag problems — it gives concrete replacements:
 | "I am writing to express my interest in" | "I want to apply for" |
 | "responsible for managing" | "managed" |
 
-It also knows what NOT to fix. Constructions like "there is a," "in order to," sentence fragments, and contractions are markers of human writing — the skill preserves them.
+It also knows what NOT to fix. Things like "there is a," "in order to," sentence fragments, and contractions are human writing markers. The skill keeps them.
 
-## Project Structure
+## Keeping it current
+
+AI writing patterns change as models evolve. Run `/humanize update` to fetch the latest Wikipedia source page and refresh the word lists. It adds new patterns, removes deprecated ones, and reports what changed.
+
+## Project structure
 
 ```
-WritingWithAI/
-├── README.md                          ← You are here
+humanize/
+├── README.md
 ├── CLAUDE.md                          ← Standing rule: avoid AI patterns project-wide
-├── .claude/
-│   ├── settings.json
-│   └── skills/
-│       └── humanize/
-│           ├── SKILL.md               ← Main skill (slash command logic)
-│           └── references/
-│               └── word-lists.md      ← Exhaustive flagged-word tables
-└── drafts/                            ← Put your documents here (optional)
+├── LICENSE
+└── .claude/
+    └── skills/
+        └── humanize/
+            ├── SKILL.md               ← Skill logic and review checklist
+            └── references/
+                └── word-lists.md      ← Flagged words, phrases, and alternatives
 ```
 
 ## Tips
 
-- **Start with `/humanize check`** to see how your text scores before rewriting.
-- **The standing rule in CLAUDE.md** means Claude avoids AI patterns in this project even without invoking `/humanize` — just asking Claude to write or edit here will apply the basics.
-- **Put documents in the project root or `drafts/`** — the skill reads files from anywhere in the project.
-- **After a rewrite, run `check` again** to verify the score improved.
+- Start with `/humanize check` to see how your text scores before rewriting.
+- After a rewrite, run `check` again to verify the score improved.
+- Put documents in the project root or a `drafts/` folder. The skill reads files from anywhere in the project.
+- The `CLAUDE.md` standing rule means Claude avoids AI patterns here even without `/humanize`.
+
+## License
+
+MIT

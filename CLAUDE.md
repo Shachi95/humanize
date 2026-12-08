@@ -1,4 +1,4 @@
-# WritingWithAI
+# Humanize
 
 This project is a workspace for producing professional documents — resumes, cover letters, emails, and other writing — that read as genuinely human-written and pass AI-detection scrutiny.
 
